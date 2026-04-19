@@ -1,0 +1,24 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #f8f6f0;
+  color: #242320;
+  font-family: system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.bar {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e2ddd2;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+canvas { display: block; width: 100vw; height: 100vh; }
