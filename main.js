@@ -3,6 +3,7 @@ const ctx = canvas.getContext("2d");
 const select = document.getElementById("sketchSelect");
 
 let animId = null;
+const setAnim = (id) => { animId = id; };
 
 function resize() {
   canvas.width = window.innerWidth;
@@ -35,9 +36,14 @@ function runSpirograph() {
   step();
 }
 
-function startSketch() {
+function startSketch(name) {
   if (animId) cancelAnimationFrame(animId);
-  runSpirograph();
+  if (window.SKETCHES && window.SKETCHES[name]) {
+    window.SKETCHES[name](canvas, ctx, setAnim);
+  } else {
+    runSpirograph();
+  }
 }
 
-startSketch();
+select.addEventListener("change", () => startSketch(select.value));
+startSketch(select.value);
