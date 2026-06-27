@@ -1,6 +1,7 @@
 const canvas = document.getElementById("stage");
 const ctx = canvas.getContext("2d");
 const select = document.getElementById("sketchSelect");
+const saveBtn = document.getElementById("savePng");
 
 let animId = null;
 const setAnim = (id) => { animId = id; };
@@ -44,6 +45,13 @@ function startSketch(name) {
     runSpirograph();
   }
 }
+
+saveBtn.addEventListener("click", () => {
+  const link = document.createElement("a");
+  link.download = `${select.value}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+});
 
 select.addEventListener("change", () => startSketch(select.value));
 startSketch(select.value);
